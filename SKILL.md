@@ -1,6 +1,6 @@
 ---
 name: desktop-frontend-design
-description: 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技能。综合 Pinterest（ElaineQAQ/pc端界面 及 Kenzai Legal Vault、OrchestrateIQ、Control AI、Donezo、Zynovate 等）、Awwwards SOTD、Behance UI/UX（TAO.bot、WindFarm、Matrice 4T 等）与 Envato 商业级 UI Kit 的视觉与交互拆解，提供阶梯式浅/暗画布层级、6 类差异化桌面布局骨架、防文字墙渐进展开、低饱和语义色彩、微组件规范及反模式自检清单。当用户需要设计或开发桌面端 SaaS 后台、AI 工作台、文档/合规/法务审阅工具、数据分析驾驶舱、创作资源平台、高保真 HTML/React 前端原型，或嫌弃现有界面“像传统后台/太死板/只是换皮”时使用此 skill。
+description: 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技能。综合 Pinterest（ElaineQAQ/pc端界面 等）、Awwwards SOTD、Behance UI/UX（TAO.bot、WindFarm、Orbix Studio 等）、Envato 商业级 UI Kit，以及 Refero / SaaS Interface / Godly (Recent.design) / Linear / Vercel Geist 等真实上线产品规范，提供阶梯式浅/暗画布层级、6 类差异化桌面布局骨架、AI 工作流节点画布、复杂表格与批量操作、RBAC/计费/Danger Zone、⌘K 命令面板、低饱和语义色彩及反模式自检清单。当用户需要设计或开发桌面端 SaaS 后台、AI 工作台/工作流编排器、文档/合规审阅工具、数据分析驾驶舱、高保真 HTML/React 前端原型，或嫌弃现有界面“像传统后台/太死板/只是换皮”时使用此 skill。
 ---
 
 # Desktop Frontend Design · 现代电脑端前端设计技能
@@ -18,10 +18,11 @@ description: 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技�
   - 冷灰白通用底：`#F4F5F8` / `#F3F5FA` / `#F5F7FA`（SaaS、AI 驾驶舱）
   - 暖石/编辑灰：`#EAEAE6` / `#F0F0F0`（品牌/创意/设计工具，来自 Awwwards）
   - 低饱和鼠尾草灰：`#EFF2EF`（医疗/护理/高信任临床与运营看板，来自 Pinterest）
-- **暗色模式必须使用“阶梯式曜石灰 / 曜石青”**（严禁全屏死黑 `#000000`）：
+- **暗色模式必须使用“阶梯式曜石灰 / 曜石青 / Neo-Dark”**（严禁全屏死黑 `#000000`）：
   - 通用创作/SaaS 暗色：左轨 `#141414` → 主画布 `#191919` → 悬浮卡片/控件 `#222222`–`#262626`（参照 `app.envato.com`）；
+  - 开发者/高精密 Neo-Dark：底 `#08090A` → 抬升面 `#11131B` / `#16181D` + `alpha-gray` 边框 `rgba(255,255,255,0.08)`（参照 Linear / Vercel Geist）；
   - 专业交易/终端暗色：底层 `#040B0F` / `#071318` → 模块面 `#0A1A22` + 青灰 `1px` 发丝线（参照 Behance *TAO.bot*）；
-  - 统一依靠 `1px` 低透明白边（`rgba(255,255,255,0.08–0.12)`）划分层级。
+  - 统一依靠 `1px` 低透明白边划分层级，阴影仅留给浮动弹层与悬浮底条。
 - **发丝线优先于厚重投影**：卡片主要靠 `1px solid rgba(15, 23, 42, 0.06–0.08)` 发丝线或 Swiss 1px 网格线界定边界；仅对悬浮工具条、弹出层、主推大卡片使用克制的轻柔环境投影（`0 4px 20px -2px rgba(15, 23, 42, 0.04)`）。
 - **大而克制的圆角层级**：外层工作区面板 `14px–16px`（Bento 看板可到 `20px–24px`），内部子卡片/列表项 `10px–12px`，按钮与输入框 `8px–10px`，状态胶囊与悬浮 Dock `9999px`。严禁全屏 `0px–2px` 锐角框（除非用户明确要求 Neo-Brutalism / Swiss 编辑网格风）。
 - **高对比视口框定法（审图/审文档必用）**：当核心对象是浅色文档、PDF、海报或包装稿时，将其放进**深炭灰审片视口（`#18181B`）**中，并配半透明磨砂悬浮工具条，让文档边缘和极小角标一眼跳出。
@@ -71,7 +72,11 @@ description: 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技�
   - 画布内悬浮磨砂工具胶囊（缩放 `- 100% +`、标框开关、视图切换）与底部悬浮导航 Dock
   - 键盘优先快捷键芯片（`ESC`、`MAX / HALF`、时长快捷胶囊 `30m / 1h / 3h / 1d`）与异步状态机微标签（`REVIEW → PENDING → COMPLETED`）
   - **分段刻度弧 / 水平刻度条**（替代千篇一律平滑圆环）与**事件锚点样条曲线**（把关键事件直接钉在曲线上 + 图表头部内嵌 AI Insight 摘要芯片）
-  - **直方图双滑块筛选器**（滑块上方嵌数据分布迷你柱图）与 **60/40 主从双栏表 + 右侧 4-Tab 检查器**
+  - **直方图双滑块筛选器**（滑块上方嵌数据分布迷你柱图）、**60/40 主从双栏表 + 4-Tab 检查器** 与 **表底吸底聚合行**（`+ Add calculation`，参照 *Attio*）
+  - **悬浮批量操作底条**（选中 ≥1 行弹出 `#18181B` 胶囊条 + 右端 `Delete`，参照 *TheyDo*）
+  - **AI 工作流与推理台组件**：主节点底沿子端口（`Chat Model / Memory / Tool`，参照 *n8n*）、`Est. $0.72` 成本预估 + `Run ⌘↵` 按钮（参照 *fal*）
+  - **`⌘K` 命令面板与高转化空状态**：顶部筛选胶囊 + 底部快捷键图例（`↑↓ navigate · ↵ open · ⌘+↵ new tab`）；空状态仅留 1 个主 CTA + 低焦虑微文案（`This will only take 3 minutes`）
+  - **企业设置 / RBAC / 配额 / Danger Zone**：两栏设置 + 行内权益徽章（`Pro` / `Business`）；RBAC 矩阵禁自动保存（需吸顶未保存条）；破坏性操作置底隔离 + **输入确认（Type-to-confirm）**
   - **左右分屏实时预览构建器**（左填表单、右实时渲染发票/结账预览）与**卡片内嵌微型排期条**
   - 传感器/阈值进度卡片（大数值 + 行内告警小徽章 + 水平阈值条）
   - 顶部吸顶胶囊筛选条（范围下拉搜索框 + `Category / Properties / Sort / Grid size` 胶囊）
@@ -108,6 +113,7 @@ description: 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技�
    - 审阅台 / AI 驾驶舱 / 引用高亮 / Bento 评分卡 → [references/pinterest-benchmark-notes.md](references/pinterest-benchmark-notes.md)
    - 2026 趋势、无侧栏门户、暗色三栏资源工作台、空间玻璃悬浮壳、Swiss 网格、Behance 专业终端与工业 SaaS 案例 → [references/multi-site-benchmark-notes.md](references/multi-site-benchmark-notes.md)
    - 复杂数据表、直方图筛选器、刻度仪表、事件锚点曲线、AI Copilot 空间标注、分屏实时预览与完整字体配色速查 → [references/behance-deep-dive-notes.md](references/behance-deep-dive-notes.md)
+   - Linear/Geist Neo-Dark Token、AI 节点画布（n8n/Dify/LangGraph/fal）、批量操作条、RBAC/计费/Danger Zone、`⌘K` 命令面板与空状态 → [references/production-saas-patterns.md](references/production-saas-patterns.md)
 4. **实现并实机截图复查**：在 `1440×900`（以及必要时 `1440×1024`）桌面标准视口下渲染截图，逐项核对「反模式黑名单」与以下视觉门禁：
    - 首屏是否一眼看清核心对象、当前状态与下一步主操作？
    - 是否有任何文字截断、标框错位、悬浮条遮挡角标或意外横向滚动条？

@@ -2,7 +2,7 @@
 
 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技能（Agent Skill）。
 
-提炼自对 **Pinterest**（`ElaineQAQ/pc端界面` 及 **Kenzai Legal Vault**、**OrchestrateIQ**、**Control AI**、**Donezo**、**Zynovate** 等）、**Awwwards SOTD**（*Loopsii*、*Autopilot*、*Baseline Studio*、*Oui Will* 等）、**Behance UI/UX**（*TAO.bot*、*WindFarm*、*Matrice 4T* 等完整案例）及 **Envato**（`app.envato.com` 暗色三栏工作台与商业级 SaaS/AI Dashboard UI Kit）的视觉与结构拆解，帮助 AI Agent 彻底告别“传统 OA 后台感”、“死黑霓虹暗色感”与“同骨架换皮”，稳定输出一线现代桌面端前端界面。
+提炼自对 **Pinterest**、**Awwwards SOTD**、**Behance UI/UX**（含 **Orbix Studio** 9 个深度案例）、**Envato** 商业级 UI Kit，以及 **Refero / SaaS Interface / Godly (Recent.design) / Linear / Vercel Geist** 等真实上线产品的视觉与结构拆解，帮助 AI Agent 彻底告别“传统 OA 后台感”、“死黑霓虹暗色感”与“同骨架换皮”，稳定输出一线现代桌面端前端界面。
 
 ## 包含内容
 
@@ -11,6 +11,7 @@
 - `references/pinterest-benchmark-notes.md`：6 个经典 Pinterest 标杆桌面端产品的机制拆解笔记。
 - `references/multi-site-benchmark-notes.md`：Awwwards、Pinterest 看板（`ElaineQAQ/pc端界面`）、Envato 实机工作台/UI Kit 与 Behance UI/UX 案例的增量调研笔记。
 - `references/behance-deep-dive-notes.md`：Behance 9 个桌面端 SaaS/AI 深度案例拆解（复杂表格、直方图筛选器、分段刻度仪表、事件锚点曲线、AI 空间标注、分屏实时预览与字体配色速查表）。
+- `references/production-saas-patterns.md`：真实上线生产级 SaaS 与 AI 工具模式（Linear/Geist Neo-Dark Token、n8n/Dify/LangGraph/fal 工作流与推理台、TheyDo 批量操作条、RBAC/计费/Danger Zone、`⌘K` 命令面板与高转化空状态）。
 
 ## 安装方式
 

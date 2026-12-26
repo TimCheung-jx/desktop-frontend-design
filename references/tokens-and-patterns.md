@@ -30,6 +30,13 @@
   --term-accent: #288CA6;         /* 终端青蓝强调色 */
   --term-pass: #2ED47A;           /* 终端完成态薄荷绿 */
 
+  /* Neo-Dark 开发者/高精密 SaaS（Linear / Vercel Geist 模式） */
+  --neo-void: #08090A;
+  --neo-surface: #11131B;
+  --neo-hover: #181B26;
+  --neo-border: rgba(255, 255, 255, 0.08);
+  --neo-accent: #5E6AD2;
+
   /* 发丝线与边框 */
   --border-hairline: rgba(15, 23, 42, 0.07);
   --border-strong: rgba(15, 23, 42, 0.13);
@@ -221,6 +228,44 @@
   grid-template-columns: minmax(360px, 1fr) minmax(420px, 1.15fr);
   gap: 20px;
   align-items: start;
+}
+
+/* 悬浮批量操作底条（TheyDo 模式） */
+.bulk-action-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 16px;
+  border-radius: 9999px;
+  background: #18181B;
+  color: #F4F4F5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  z-index: 50;
+}
+
+/* 设置页 Danger Zone（低噪音高安全隔离） */
+.danger-zone {
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(190, 18, 60, 0.22);
+  background: rgba(255, 241, 242, 0.55);
+}
+
+/* ⌘K 命令面板底部快捷键图例（Fibery 模式） */
+.cmd-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border-dark-hairline);
+  font-size: 11px;
+  color: #94A3B8;
 }
 ```
 
