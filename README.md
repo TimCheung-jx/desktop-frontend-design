@@ -12,6 +12,7 @@
 - `references/multi-site-benchmark-notes.md`：Awwwards、Pinterest 看板（`ElaineQAQ/pc端界面`）、Envato 实机工作台/UI Kit 与 Behance UI/UX 案例的增量调研笔记。
 - `references/behance-deep-dive-notes.md`：Behance 9 个桌面端 SaaS/AI 深度案例拆解（复杂表格、直方图筛选器、分段刻度仪表、事件锚点曲线、AI 空间标注、分屏实时预览与字体配色速查表）。
 - `references/production-saas-patterns.md`：真实上线生产级 SaaS 与 AI 工具模式（Linear/Geist Neo-Dark Token、n8n/Dify/LangGraph/fal 工作流与推理台、TheyDo 批量操作条、RBAC/计费/Danger Zone、`⌘K` 命令面板与高转化空状态）。
+- `references/specialized-scenarios.md`：专题场景规范（桌面→移动端响应式降级、数据大屏与 BI 钻取、协作富文本块编辑器）。
 - `templates/`：3 个可直接打开/复制的单文件 Starter 模板：
   - `saas-bento-starter.html`（浅色 Bento KPI + 分段刻度条 + Attio 风高密度表 + 悬浮批量操作底条 + 滑出检查器 + `⌘K`）
   - `dark-ai-workspace-starter.html`（Neo-Dark 分屏 AI 推理台 + n8n 底沿子端口节点画布 + Runs/Eval 切换）
