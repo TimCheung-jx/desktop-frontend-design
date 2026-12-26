@@ -10,6 +10,7 @@
 - `references/tokens-and-patterns.md`：可直接复用的浅/暗色 CSS 变量（含曜石灰与曜石青终端）、微元数据标签、双色阶引导文案、快捷键芯片、传感器阈值条、吸顶胶囊筛选条、底部悬浮 Dock、主色占位容器与 A–F 六类 1440×900 布局骨架代码。
 - `references/pinterest-benchmark-notes.md`：6 个经典 Pinterest 标杆桌面端产品的机制拆解笔记。
 - `references/multi-site-benchmark-notes.md`：Awwwards、Pinterest 看板（`ElaineQAQ/pc端界面`）、Envato 实机工作台/UI Kit 与 Behance UI/UX 案例的增量调研笔记。
+- `references/behance-deep-dive-notes.md`：Behance 9 个桌面端 SaaS/AI 深度案例拆解（复杂表格、直方图筛选器、分段刻度仪表、事件锚点曲线、AI 空间标注、分屏实时预览与字体配色速查表）。
 
 ## 安装方式
 

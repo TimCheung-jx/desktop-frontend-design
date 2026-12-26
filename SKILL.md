@@ -66,9 +66,13 @@ description: 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技�
   - 等宽/等宽数字（`font-variant-numeric: tabular-nums`）用于分数、编号、百分比、报告号、时间戳与金额列
   - **技术感微元数据标签**：`11px–12px` 大写或括号包裹（如 `(DESIGN SYSTEM) · Q1 2027`、`RUN #482 · 14M AGO`），字距微扩 `0.04em–0.08em`，快速建立“一线工具”的专业秩序感
   - **双色阶混合引导文案**（参照 *WindFarm*）：在较长的说明句中用**深墨黑粗体短语**嵌入**浅灰正文**，让扫读视线瞬间抓到核心结论
+  - **排版气质备选**：专业/AI 工具首选紧凑无衬线；健康/金融/品牌门户可尝试**高对比衬线大标题 + 几何无衬线正文**（如 `Editorial New` + `General Sans`，参照 *Vyra*）
 - **高频提质微组件**（按需组合，不堆砌）：
   - 画布内悬浮磨砂工具胶囊（缩放 `- 100% +`、标框开关、视图切换）与底部悬浮导航 Dock
   - 键盘优先快捷键芯片（`ESC`、`MAX / HALF`、时长快捷胶囊 `30m / 1h / 3h / 1d`）与异步状态机微标签（`REVIEW → PENDING → COMPLETED`）
+  - **分段刻度弧 / 水平刻度条**（替代千篇一律平滑圆环）与**事件锚点样条曲线**（把关键事件直接钉在曲线上 + 图表头部内嵌 AI Insight 摘要芯片）
+  - **直方图双滑块筛选器**（滑块上方嵌数据分布迷你柱图）与 **60/40 主从双栏表 + 右侧 4-Tab 检查器**
+  - **左右分屏实时预览构建器**（左填表单、右实时渲染发票/结账预览）与**卡片内嵌微型排期条**
   - 传感器/阈值进度卡片（大数值 + 行内告警小徽章 + 水平阈值条）
   - 顶部吸顶胶囊筛选条（范围下拉搜索框 + `Category / Properties / Sort / Grid size` 胶囊）
   - 环形/半圆合规健康分仪表（Score Gauge，随操作实时变动）
@@ -103,6 +107,7 @@ description: 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技�
 3. **按需查阅对标笔记**：
    - 审阅台 / AI 驾驶舱 / 引用高亮 / Bento 评分卡 → [references/pinterest-benchmark-notes.md](references/pinterest-benchmark-notes.md)
    - 2026 趋势、无侧栏门户、暗色三栏资源工作台、空间玻璃悬浮壳、Swiss 网格、Behance 专业终端与工业 SaaS 案例 → [references/multi-site-benchmark-notes.md](references/multi-site-benchmark-notes.md)
+   - 复杂数据表、直方图筛选器、刻度仪表、事件锚点曲线、AI Copilot 空间标注、分屏实时预览与完整字体配色速查 → [references/behance-deep-dive-notes.md](references/behance-deep-dive-notes.md)
 4. **实现并实机截图复查**：在 `1440×900`（以及必要时 `1440×1024`）桌面标准视口下渲染截图，逐项核对「反模式黑名单」与以下视觉门禁：
    - 首屏是否一眼看清核心对象、当前状态与下一步主操作？
    - 是否有任何文字截断、标框错位、悬浮条遮挡角标或意外横向滚动条？

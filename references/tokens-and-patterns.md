@@ -74,6 +74,13 @@
   --info-text: #4338CA;
   --info-border: rgba(67, 56, 202, 0.16);
 
+  /* 备选产品主题速查（按需替换，勿混用）：
+   * Gluco 健康奶油风：底 #FEF2D1 / 主墨绿 #0E220E / 辅 #233624 / 黄 #F6D045 / 绿 #47C163（Geist）
+   * PXGEN 暗色 AI 紫：底 #0D0B12 / 紫 #A26CF0 / 粉 #FF7DA7 / 桃 #FFAA6F（Whyte）
+   * Fleet Track 物流：底 #F6F7F9 / 安全橙 #FF5A1F（Geometric Sans）
+   * Upmatch 招聘门户：主墨 #101828 / 电光靛蓝 #444CE7 / 薄荷 #B0EEC9（Urbanist）
+   */
+
   /* 圆角规范 */
   --radius-bento: 20px;
   --radius-panel: 16px;
@@ -177,6 +184,43 @@
   height: 100%;
   border-radius: inherit;
   background: var(--accent-signal);
+}
+
+/* 水平分段刻度条（Zentra / Fleet Track / Maven 模式） */
+.tick-meter {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  height: 14px;
+}
+.tick-meter > i {
+  display: block;
+  border-radius: 2px;
+  background: rgba(15, 23, 42, 0.08);
+}
+.tick-meter > i.is-filled {
+  background: var(--accent-royal);
+}
+
+/* 60/40 主从双栏表 + 吸顶检查器（Fleet Track 模式） */
+.layout-master-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.layout-master-detail > .inspector-sticky {
+  position: sticky;
+  top: 72px;
+}
+
+/* 左右分屏实时预览构建器（Maven 发票/表单模式） */
+.layout-split-builder {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(420px, 1.15fr);
+  gap: 20px;
+  align-items: start;
 }
 ```
 
