@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo-Dark AI Workflow Starter — desktop-frontend-design</title>
+  <style>
+    :root {
+      --void: #08090A;
+      --surface: #11131B;
+      --elevated: #171A24;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F7F8F8;
+      --muted: rgba(255, 255, 255, 0.56);
+      --dim: rgba(255, 255, 255, 0.34);
+      --accent: #5E6AD2;
+      --pass: #3ECF8E;
+      --warn: #F59E0B;
+      --font-sans: "Inter", "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, Menlo, monospace;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--void);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 52px minmax(0, 1fr);
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Top Mode Bar (n8n-inspired) */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 18px; border-bottom: 1px solid var(--border); background: #0C0E14;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 10px var(--pass); }
+    .mode-tabs {
+      display: inline-flex; padding: 3px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+    }
+    .mode-tab {
+      padding: 4px 14px; border-radius: 7px; font-size: 12px; font-weight: 500;
+      color: var(--muted); background: transparent; border: none; cursor: pointer;
+    }
+    .mode-tab.active { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
+      padding: 4px 10px; border-radius: 9999px; border: 1px solid var(--border);
+    }
+
+    /* Split Workspace (fal + n8n hybrid) */
+    .workspace { display: grid; grid-template-columns: 360px minmax(0, 1fr); min-height: 0; }
+    .config-pane {
+      border-right: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    .config-scroll { padding: 18px; display: flex; flex-direction: column; gap: 16px; overflow: auto; flex: 1; }
+    label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); font-family: var(--font-mono); margin-bottom: 6px; }
+    select, textarea {
+      width: 100%; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--void); color: var(--text); padding: 10px 12px;
+      font-family: inherit; font-size: 13px; outline: none;
+    }
+    select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      padding: 4px 10px; border-radius: 9999px; font-size: 11.5px; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03); color: var(--muted);
+    }
+    .chip.active { border-color: var(--accent); color: #C7D2FE; background: rgba(94, 106, 210, 0.14); }
+    .config-foot {
+      padding: 14px 18px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #0D0F16;
+    }
+    .cost { font-size: 11.5px; color: var(--muted); }
+    .cost strong { color: var(--text); font-family: var(--font-mono); }
+    .btn-run {
+      display: inline-flex; align-items: center; gap: 10px;
+      height: 36px; padding: 0 16px; border-radius: 9px;
+      background: var(--accent); color: #fff; border: none; font-weight: 600; cursor: pointer;
+      transition: transform 140ms var(--ease), opacity 140ms var(--ease);
+    }
+    .btn-run:hover { opacity: 0.92; }
+    .btn-run .kbd {
+      font-family: var(--font-mono); font-size: 10px; padding: 2px 5px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Right Stage */
+    .stage {
+      position: relative; overflow: auto;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding: 36px 28px;
+      display: flex; flex-direction: column;
+    }
+    .view { display: none; flex: 1; flex-direction: column; }
+    .view.active { display: flex; }
+
+    /* Node Canvas (n8n AI Agent bottom sub-ports) */
+    .flow-row { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 32px; flex-wrap: wrap; }
+    .node {
+      width: 210px; padding: 14px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      position: relative;
+    }
+    .node.agent { width: 248px; border-color: rgba(94, 106, 210, 0.55); box-shadow: 0 0 0 3px rgba(94, 106, 210, 0.12); }
+    .node-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+    .node-title { font-weight: 600; margin: 4px 0 6px; display: flex; align-items: center; justify-content: space-between; }
+    .node-meta { font-size: 11.5px; color: var(--muted); }
+    .arrow { width: 32px; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(94,106,210,0.65)); position: relative; }
+    .arrow::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left-color: rgba(94,106,210,0.75); }
+    .subports-wrap { display: flex; justify-content: center; gap: 20px; margin-top: 26px; position: relative; }
+    .subnode {
+      width: 140px; padding: 10px 12px; border-radius: 9999px;
+      background: #0D0F16; border: 1px dashed rgba(255, 255, 255, 0.18);
+      text-align: center; font-size: 12px; position: relative;
+    }
+    .subnode::before {
+      content: ""; position: absolute; top: -27px; left: 50%; width: 1px; height: 26px;
+      background: rgba(94, 106, 210, 0.5);
+    }
+    .subnode span { display: block; font-family: var(--font-mono); font-size: 9.5px; color: var(--dim); margin-bottom: 2px; }
+    .status-chip { font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 9999px; }
+    .status-chip.ok { background: rgba(62, 207, 142, 0.14); color: var(--pass); }
+    .status-chip.wait { background: rgba(245, 158, 11, 0.14); color: var(--warn); }
+
+    /* Runs / Trace View */
+    .trace-card {
+      max-width: 760px; width: 100%; margin: 0 auto;
+      border-radius: 14px; background: var(--surface); border: 1px solid var(--border); overflow: hidden;
+    }
+    .trace-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .trace-row {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 90px 1fr 80px; gap: 12px; align-items: center;
+      font-size: 12.5px;
+    }
+    .trace-row:last-child { border-bottom: none; }
+    .meta-box {
+      max-width: 760px; width: 100%; margin: 14px auto 0;
+      padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: #0D0F16; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+      display: flex; justify-content: space-between; gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot-live"></span>
+      <span>Policy Agent v2</span>
+      <span class="mono" style="font-size:11px;color:var(--dim);">· DRAFT</span>
+    </div>
+    <div class="mode-tabs" role="tablist">
+      <button class="mode-tab active" data-view="editor" type="button">Editor</button>
+      <button class="mode-tab" data-view="runs" type="button">Executions</button>
+      <button class="mode-tab" data-view="eval" type="button">Eval</button>
+    </div>
+    <div class="toggle-pill"><span class="dot-live" style="width:6px;height:6px;box-shadow:none;"></span>Active</div>
+  </header>
+
+  <div class="workspace">
+    <aside class="config-pane">
+      <div class="config-scroll">
+        <div>
+          <label for="model">Chat Model</label>
+          <select id="model">
+            <option>Claude 3.7 Sonnet</option>
+            <option>Gemini 2.5 Pro</option>
+            <option>GPT-4.1</option>
+          </select>
+        </div>
+        <div>
+          <label for="prompt">System Instruction</label>
+          <textarea id="prompt">Review the uploaded campaign copy against ad-compliance rules. Return JSON findings with severity, quote, and suggested rewrite.</textarea>
+        </div>
+        <div>
+          <label>Guardrails</label>
+          <div class="chip-row">
+            <button class="chip active" type="button">Max 3 iterations</button>
+            <button class="chip active" type="button">Pin upstream data</button>
+            <button class="chip" type="button">HITL pause</button>
+          </div>
+        </div>
+      </div>
+      <div class="config-foot">
+        <div class="cost">Est. <strong>$0.14</strong> / run</div>
+        <button class="btn-run" id="runBtn" type="button">
+          <span>Run</span>
+          <span class="kbd">⌘↵</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <!-- Editor View -->
+      <section class="view active" id="view-editor">
+        <div class="mono" style="text-align:center;color:var(--dim);font-size:11px;">
+          MAIN FLOW (LEFT → RIGHT) · AGENT SUB-PORTS (BOTTOM)
+        </div>
+        <div class="flow-row">
+          <div class="node">
+            <div class="node-tag">Trigger</div>
+            <div class="node-title">Webhook Upload <span class="status-chip ok">PINNED</span></div>
+            <div class="node-meta">Accepts PDF / PNG · 4.2 MB sample</div>
+          </div>
+          <div class="arrow"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <div class="node agent">
+              <div class="node-tag">AI Agent</div>
+              <div class="node-title">Compliance Reviewer <span class="status-chip ok" id="agentState">READY</span></div>
+              <div class="node-meta">Structured JSON output · ReAct loop</div>
+            </div>
+            <div class="subports-wrap">
+              <div class="subnode"><span>Model</span>Sonnet 3.7</div>
+              <div class="subnode"><span>Memory</span>Window (8)</div>
+              <div class="subnode"><span>Tool</span>Rule Lookup</div>
+            </div>
+          </div>
+          <div class="arrow"></div>
+          <div class="node">
+            <div class="node-tag">HITL Gate</div>
+            <div class="node-title">Human Sign-Off <span class="status-chip wait">PAUSE</span></div>
+            <div class="node-meta">Notify Slack #legal if severity ≥ High</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executions View -->
+      <section class="view" id="view-runs">
+        <div class="trace-card">
+          <div class="trace-head">
+            <span class="mono" style="font-size:11.5px;">RUN #482 · <strong style="color:var(--pass);">COMPLETED</strong></span>
+            <label style="margin:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <input id="metaToggle" type="checkbox" checked /> Show Metadata
+            </label>
+          </div>
+          <div class="trace-row">
+            <span class="status-chip ok">200 OK</span>
+            <span>Webhook Upload · extracted 14 text blocks</span>
+            <span class="mono" style="text-align:right;color:var(--muted);">120 ms</span>
+          </div>
+          <div class="trace-row">
+            <span class="status-chip ok">TOOL</span>
+            <span>Rule Lookup · matched 3 advertising clauses</span>
+            <span class="mono" style="text-align:right;color:var(--muted);">480 ms</span>
+          </div>
+          <div class="trace-row">
+            <span class="status-chip ok">LLM</span>
+            <span>Structured JSON emitted (2 warnings, 0 errors)</span>
+            <span class="mono" style="text-align:right;color:var(--muted);">1,420 ms</span>
+          </div>
+        </div>
+        <div class="meta-box" id="metaBox">
+          <span>TOKENS: 2,840 in / 612 out</span>
+          <span>LATENCY: 2.02 s</span>
+          <span>COST: $0.14</span>
+        </div>
+      </section>
+
+      <!-- Eval View -->
+      <section class="view" id="view-eval">
+        <div class="trace-card">
+          <div class="trace-head"><span class="mono" style="font-size:11.5px;">BENCHMARK SUITE · 48 CASES</span><span class="status-chip ok">94% PASS</span></div>
+          <div class="trace-row"><span class="mono" style="color:var(--pass);">96%</span><span>Precision on high-severity claims</span><span class="mono" style="text-align:right;color:var(--muted);">+2.1%</span></div>
+          <div class="trace-row"><span class="mono" style="color:var(--pass);">91%</span><span>JSON schema compliance rate</span><span class="mono" style="text-align:right;color:var(--muted);">+0.4%</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".mode-tab");
+    const views = document.querySelectorAll(".view");
+    function switchView(name) {
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.view === name));
+      views.forEach(v => v.classList.toggle("active", v.id === `view-${name}`));
+    }
+    tabs.forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
+
+    document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => c.classList.toggle("active")));
+    document.getElementById("metaToggle").addEventListener("change", e => {
+      document.getElementById("metaBox").style.display = e.target.checked ? "flex" : "none";
+    });
+
+    function runSimulation() {
+      const badge = document.getElementById("agentState");
+      badge.textContent = "RUNNING";
+      badge.className = "status-chip wait";
+      setTimeout(() => {
+        badge.textContent = "READY";
+        badge.className = "status-chip ok";
+        switchView("runs");
+      }, 650);
+    }
+    document.getElementById("runBtn").addEventListener("click", runSimulation);
+    window.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); runSimulation(); }
+    });
+  </script>
+</body>
+</html>

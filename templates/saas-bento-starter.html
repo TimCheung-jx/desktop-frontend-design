@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desktop SaaS Bento Starter — desktop-frontend-design</title>
+  <style>
+    :root {
+      --bg-canvas: #F4F5F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: rgba(15, 23, 42, 0.07);
+      --border-strong: rgba(15, 23, 42, 0.13);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --accent: #4F46E5;
+      --accent-dark: #111827;
+      --danger-bg: #FFF1F2; --danger-text: #BE123C; --danger-border: rgba(190, 18, 60, 0.16);
+      --warn-bg: #FFFBEB;   --warn-text: #B45309;   --warn-border: rgba(180, 83, 9, 0.18);
+      --pass-bg: #ECFDF5;   --pass-text: #047857;   --pass-border: rgba(4, 120, 87, 0.16);
+      --info-bg: #EEF2FF;   --info-text: #4338CA;   --info-border: rgba(67, 56, 202, 0.16);
+      --radius-panel: 16px;
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 18px 40px -10px rgba(15, 23, 42, 0.32);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .micro {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* App Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .sidebar {
+      padding: 16px 12px;
+      border-right: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      font-weight: 650;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--accent-dark); color: #fff;
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    }
+    .nav-group { display: flex; flex-direction: column; gap: 2px; }
+    .nav-label { padding: 4px 10px; margin-bottom: 2px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: var(--radius-control);
+      color: var(--text-secondary); text-decoration: none;
+      font-weight: 500; transition: background 150ms var(--ease), color 150ms var(--ease);
+    }
+    .nav-item:hover { background: rgba(15, 23, 42, 0.04); color: var(--text-primary); }
+    .nav-item.active { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-card); }
+    .sidebar-foot {
+      margin-top: auto; padding: 12px; border-radius: var(--radius-card);
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+    }
+
+    /* Main Column */
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      height: 56px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: rgba(244, 245, 248, 0.86); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+    .breadcrumb .sep { color: var(--text-muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .cmd-trigger {
+      display: inline-flex; align-items: center; gap: 12px;
+      height: 32px; padding: 0 10px 0 12px; border-radius: var(--radius-control);
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      color: var(--text-muted); font-size: 12px; cursor: pointer;
+    }
+    .cmd-trigger:hover { border-color: var(--border-strong); color: var(--text-secondary); }
+    .kbd {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      padding: 2px 5px; border-radius: 5px;
+      background: var(--bg-subtle); border: 1px solid var(--border-hairline); color: var(--text-secondary);
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 32px; padding: 0 12px; border-radius: var(--radius-control);
+      font-size: 12px; font-weight: 550; cursor: pointer;
+      border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--text-primary);
+      transition: all 150ms var(--ease);
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn-primary { background: var(--accent-dark); color: #fff; border-color: transparent; }
+    .btn-primary:hover { background: #1F2937; }
+    .btn-danger { background: #DC2626; color: #fff; border-color: transparent; }
+
+    /* Content */
+    .content { padding: 20px 24px 96px; display: flex; flex-direction: column; gap: 16px; max-width: 1400px; width: 100%; margin: 0 auto; }
+    .kpi-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 14px; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel); padding: 18px 20px; box-shadow: var(--shadow-card);
+    }
+    .card-hero {
+      background: linear-gradient(135deg, #111827 0%, #1E1B4B 60%, #312E81 100%);
+      color: #F8FAFC; border-color: rgba(255, 255, 255, 0.12);
+    }
+    .card-hero .micro { color: rgba(248, 250, 252, 0.62); }
+    .kpi-val { font-size: 28px; font-weight: 650; letter-spacing: -0.03em; margin: 10px 0 8px; }
+    .kpi-sub { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .card-hero .kpi-sub { color: rgba(248, 250, 252, 0.78); }
+
+    /* Segmented Tick Meter */
+    .tick-meter { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; height: 12px; margin-top: 12px; }
+    .tick-meter i { display: block; border-radius: 2px; background: rgba(15, 23, 42, 0.08); }
+    .tick-meter i.on { background: var(--accent); }
+    .card-hero .tick-meter i { background: rgba(255, 255, 255, 0.16); }
+    .card-hero .tick-meter i.on { background: #A5B4FC; }
+
+    /* Soft Status Pills */
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 2px 9px; border-radius: 9999px; font-size: 11px; font-weight: 550;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .pill.pass   { background: var(--pass-bg); color: var(--pass-text); border-color: var(--pass-border); }
+    .pill.warn   { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .pill.danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .pill.info   { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+
+    /* Table Toolbar & Filter Pills */
+    .table-panel { padding: 0; overflow: hidden; }
+    .table-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border-hairline);
+    }
+    .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .fpill {
+      height: 28px; padding: 0 10px; border-radius: 9999px; font-size: 12px; font-weight: 500;
+      background: var(--bg-subtle); border: 1px solid var(--border-hairline); color: var(--text-secondary);
+      cursor: pointer; transition: all 140ms var(--ease);
+    }
+    .fpill.active { background: var(--accent-dark); color: #fff; border-color: transparent; }
+
+    /* Attio-inspired Compact Hairline Table */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border-hairline); }
+    th { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); background: var(--bg-subtle); }
+    tbody tr { cursor: pointer; transition: background 120ms var(--ease); }
+    tbody tr:hover { background: #F8FAFC; }
+    tbody tr.selected { background: #EEF2FF; }
+    tfoot td { background: var(--bg-subtle); font-weight: 600; border-bottom: none; color: var(--text-secondary); }
+    .check { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+    .col-right { text-align: right; }
+    .id-code { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+
+    /* Floating Bulk Action Bar (TheyDo pattern) */
+    .bulk-bar {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(90px);
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 10px 8px 16px; border-radius: 9999px;
+      background: #18181B; color: #F4F4F5; border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-float); font-size: 12.5px; z-index: 50;
+      opacity: 0; pointer-events: none; transition: all 220ms var(--ease);
+    }
+    .bulk-bar.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+    .bulk-btn {
+      background: rgba(255, 255, 255, 0.08); color: #F4F4F5; border: none;
+      height: 28px; padding: 0 10px; border-radius: 9999px; font-size: 12px; cursor: pointer;
+    }
+    .bulk-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Slide-over Inspector Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.22); backdrop-filter: blur(2px);
+      opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease); z-index: 60;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 12px; right: 12px; bottom: 12px; width: 390px; max-width: calc(100vw - 24px);
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel); box-shadow: var(--shadow-float);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: translateX(420px); transition: transform 240ms var(--ease); z-index: 70;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 16px 18px; border-bottom: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: start; }
+    .drawer-body { padding: 18px; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+    .kv-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-hairline); font-size: 12.5px; }
+    .kv-row span:first-child { color: var(--text-muted); }
+
+    /* Command Palette (⌘K) */
+    .cmd-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px);
+      display: none; align-items: flex-start; justify-content: center; padding-top: 12vh; z-index: 90;
+    }
+    .cmd-overlay.open { display: flex; }
+    .cmd-modal {
+      width: 560px; max-width: calc(100vw - 32px); border-radius: 14px;
+      background: #18181B; color: #F4F4F5; border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.6); overflow: hidden;
+    }
+    .cmd-input {
+      width: 100%; padding: 14px 16px; background: transparent; border: none; outline: none;
+      color: #F4F4F5; font-size: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cmd-list { padding: 8px; max-height: 280px; overflow: auto; }
+    .cmd-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: #E4E4E7;
+    }
+    .cmd-item:hover, .cmd-item.active { background: rgba(255, 255, 255, 0.08); }
+    .cmd-footer {
+      display: flex; gap: 14px; padding: 8px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 11px; color: #A1A1AA;
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <span>Velox Ops</span>
+      </div>
+      <nav class="nav-group">
+        <div class="micro nav-label">Workspace</div>
+        <a class="nav-item active" href="#">Overview <span class="id-code">04</span></a>
+        <a class="nav-item" href="#">Reviews</a>
+        <a class="nav-item" href="#">Automations</a>
+        <a class="nav-item" href="#">Analytics</a>
+      </nav>
+      <nav class="nav-group">
+        <div class="micro nav-label">System</div>
+        <a class="nav-item" href="#">Team &amp; RBAC</a>
+        <a class="nav-item" href="#">Billing &amp; Usage</a>
+        <a class="nav-item" href="#">Settings</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="micro">Plan Quota</div>
+        <div style="margin-top:6px;font-weight:600;" class="tabular">68% used · Pro</div>
+        <div class="tick-meter" id="quotaTicks"></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span class="micro">(OPS)</span>
+          <span class="sep">/</span>
+          <span>Compliance Queue</span>
+          <span class="sep">·</span>
+          <span class="pill pass">Live</span>
+        </div>
+        <div class="top-actions">
+          <button class="cmd-trigger" id="openCmd" type="button">
+            <span>Search or jump to...</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <button class="btn btn-primary" type="button">+ New Review</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="kpi-grid">
+          <article class="card card-hero">
+            <div class="micro">Health Score · Q4 2026</div>
+            <div class="kpi-val tabular">92.4</div>
+            <div class="kpi-sub"><span>+4.1% vs last week</span><span>·</span><span>0 critical blockers</span></div>
+            <div class="tick-meter" data-ticks="24" data-fill="22"></div>
+          </article>
+          <article class="card">
+            <div class="micro">Open Items</div>
+            <div class="kpi-val tabular">18</div>
+            <div class="kpi-sub"><span class="pill warn">5 awaiting proof</span></div>
+            <div class="tick-meter" data-ticks="16" data-fill="9"></div>
+          </article>
+          <article class="card">
+            <div class="micro">Median SLA</div>
+            <div class="kpi-val tabular">14m</div>
+            <div class="kpi-sub"><span class="pill pass">-22% faster</span></div>
+            <div class="tick-meter" data-ticks="16" data-fill="12"></div>
+          </article>
+          <article class="card">
+            <div class="micro">Auto-Cleared</div>
+            <div class="kpi-val tabular">84%</div>
+            <div class="kpi-sub"><span class="pill info">AI Assisted</span></div>
+            <div class="tick-meter" data-ticks="16" data-fill="13"></div>
+          </article>
+        </section>
+
+        <section class="card table-panel">
+          <div class="table-toolbar">
+            <div class="filter-pills" id="filterPills">
+              <button class="fpill active" data-filter="all" type="button">All (5)</button>
+              <button class="fpill" data-filter="danger" type="button">Blocked</button>
+              <button class="fpill" data-filter="warn" type="button">Review</button>
+              <button class="fpill" data-filter="pass" type="button">Cleared</button>
+            </div>
+            <span class="micro">Click row for inspector · Select for bulk actions</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:40px;"><input class="check" id="checkAll" type="checkbox" aria-label="Select all" /></th>
+                <th>ID</th>
+                <th>Item</th>
+                <th>Status</th>
+                <th>Owner</th>
+                <th class="col-right">Score</th>
+                <th class="col-right">Updated</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5">+ Add calculation · Showing <span id="footCount" class="tabular">5</span> records</td>
+                <td class="col-right tabular" id="footAvg">Avg 84.8</td>
+                <td class="col-right micro">USD / UTC</td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Bulk Action Bar -->
+  <div class="bulk-bar" id="bulkBar">
+    <span class="tabular" id="bulkCount">0 selected</span>
+    <button class="bulk-btn" type="button" onclick="clearSelection()">Tag</button>
+    <button class="bulk-btn" type="button" onclick="clearSelection()">Assign</button>
+    <button class="bulk-btn" type="button" onclick="clearSelection()">Export</button>
+    <button class="btn btn-danger" style="height:28px;border-radius:9999px;" type="button" onclick="clearSelection()">Delete</button>
+    <button class="bulk-btn" type="button" onclick="clearSelection()" aria-label="Dismiss">×</button>
+  </div>
+
+  <!-- Slide-over Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Item inspector">
+    <div class="drawer-head">
+      <div>
+        <div class="micro" id="dId">REV-408</div>
+        <h2 style="font-size:16px;margin-top:4px;letter-spacing:-0.02em;" id="dTitle">Item</h2>
+      </div>
+      <button class="btn" id="closeDrawer" type="button">Esc</button>
+    </div>
+    <div class="drawer-body">
+      <div id="dPill"></div>
+      <div>
+        <div class="kv-row"><span>Owner</span><strong id="dOwner">—</strong></div>
+        <div class="kv-row"><span>Score</span><strong class="tabular" id="dScore">—</strong></div>
+        <div class="kv-row"><span>Last Updated</span><strong class="tabular" id="dUpdated">—</strong></div>
+      </div>
+      <div style="padding:12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-hairline);">
+        <div class="micro" style="margin-bottom:6px;">AI Insight</div>
+        <p style="color:var(--text-secondary);" id="dNote">—</p>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:auto;">
+        <button class="btn btn-primary" style="flex:1;justify-content:center;" type="button" id="closeDrawerAction">Approve &amp; Close</button>
+        <button class="btn" type="button">Escalate</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Command Palette (⌘K) -->
+  <div class="cmd-overlay" id="cmdOverlay">
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input class="cmd-input" id="cmdInput" placeholder="Type a command or search items..." autocomplete="off" />
+      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-footer">
+        <span>↑↓ navigate</span>
+        <span>↵ open</span>
+        <span>esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = [
+      { id: "REV-482", title: "Summer Promo Banner v3", status: "danger", label: "Blocked", owner: "Lin Chen", score: 62, updated: "4m ago", note: "Superlative claim requires source citation footnote before publish." },
+      { id: "REV-481", title: "Pricing Page Matrix", status: "warn", label: "Review", owner: "Maya Lin", score: 78, updated: "18m ago", note: "Verify annual billing discount rounding across EUR and USD tiers." },
+      { id: "REV-480", title: "Enterprise DPA Addendum", status: "pass", label: "Cleared", owner: "Alex Wu", score: 96, updated: "1h ago", note: "All sub-processor clauses match approved 2026 baseline." },
+      { id: "REV-479", title: "Q4 Packaging Label A2", status: "warn", label: "Review", owner: "Sam Park", score: 89, updated: "3h ago", note: "Contrast ratio on ingredient badge is borderline at 100% print scale." },
+      { id: "REV-478", title: "API Terms Update", status: "pass", label: "Cleared", owner: "Noah Kim", score: 99, updated: "Yesterday", note: "Rate-limit and SLA language passed automated diff check." },
+    ];
+    const CMDS = [
+      { name: "Create new compliance review", group: "Action", key: "N" },
+      { name: "Switch to Billing & Usage", group: "Go to", key: "G B" },
+      { name: "Inspect REV-482 Summer Promo", group: "Recent", key: "↵" },
+      { name: "Export current table view (CSV)", group: "Action", key: "E" },
+    ];
+
+    let activeFilter = "all";
+    const selected = new Set();
+
+    // Render tick meters
+    document.querySelectorAll(".tick-meter").forEach(el => {
+      const n = Number(el.dataset.ticks || 18);
+      const f = Number(el.dataset.fill || Math.round(n * 0.68));
+      el.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < f ? "on" : ""}"></i>`).join("");
+    });
+
+    const rowsEl = document.getElementById("rows");
+    const checkAll = document.getElementById("checkAll");
+    const bulkBar = document.getElementById("bulkBar");
+    const bulkCount = document.getElementById("bulkCount");
+
+    function renderTable() {
+      const list = activeFilter === "all" ? DATA : DATA.filter(d => d.status === activeFilter);
+      rowsEl.innerHTML = list.map(d => `
+        <tr data-id="${d.id}" class="${selected.has(d.id) ? "selected" : ""}">
+          <td onclick="event.stopPropagation()">
+            <input class="check row-check" data-id="${d.id}" type="checkbox" ${selected.has(d.id) ? "checked" : ""} />
+          </td>
+          <td class="id-code">${d.id}</td>
+          <td style="font-weight:550;">${d.title}</td>
+          <td><span class="pill ${d.status}">${d.label}</span></td>
+          <td style="color:var(--text-secondary);">${d.owner}</td>
+          <td class="col-right tabular" style="font-weight:600;">${d.score}</td>
+          <td class="col-right tabular" style="color:var(--text-muted);">${d.updated}</td>
+        </tr>
+      `).join("");
+
+      const avg = list.length ? (list.reduce((a, b) => a + b.score, 0) / list.length).toFixed(1) : "—";
+      document.getElementById("footCount").textContent = list.length;
+      document.getElementById("footAvg").textContent = `Avg ${avg}`;
+
+      rowsEl.querySelectorAll(".row-check").forEach(cb => {
+        cb.addEventListener("change", () => {
+          cb.checked ? selected.add(cb.dataset.id) : selected.delete(cb.dataset.id);
+          syncSelection();
+        });
+      });
+      rowsEl.querySelectorAll("tbody tr").forEach(tr => {
+        tr.addEventListener("click", () => openDrawer(DATA.find(x => x.id === tr.dataset.id)));
+      });
+      syncSelection(false);
+    }
+
+    function syncSelection(reRender = true) {
+      bulkCount.textContent = `${selected.size} selected`;
+      bulkBar.classList.toggle("show", selected.size > 0);
+      checkAll.indeterminate = selected.size > 0 && selected.size < DATA.length;
+      checkAll.checked = selected.size === DATA.length;
+      if (reRender) renderTable();
+    }
+    function clearSelection() { selected.clear(); syncSelection(); }
+    checkAll.addEventListener("change", () => {
+      if (checkAll.checked) DATA.forEach(d => selected.add(d.id));
+      else selected.clear();
+      syncSelection();
+    });
+
+    document.querySelectorAll(".fpill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fpill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    // Inspector Drawer
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    function openDrawer(item) {
+      if (!item) return;
+      document.getElementById("dId").textContent = item.id;
+      document.getElementById("dTitle").textContent = item.title;
+      document.getElementById("dOwner").textContent = item.owner;
+      document.getElementById("dScore").textContent = `${item.score} / 100`;
+      document.getElementById("dUpdated").textContent = item.updated;
+      document.getElementById("dNote").textContent = item.note;
+      document.getElementById("dPill").innerHTML = `<span class="pill ${item.status}">${item.label}</span>`;
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+    }
+    function closeDrawer() { drawer.classList.remove("open"); backdrop.classList.remove("open"); }
+    document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
+    document.getElementById("closeDrawerAction").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
+    // Command Palette
+    const cmdOverlay = document.getElementById("cmdOverlay");
+    const cmdInput = document.getElementById("cmdInput");
+    const cmdList = document.getElementById("cmdList");
+    function renderCmd(q = "") {
+      const hits = CMDS.filter(c => c.name.toLowerCase().includes(q.toLowerCase()));
+      cmdList.innerHTML = hits.length
+        ? hits.map((c, i) => `<div class="cmd-item ${i === 0 ? "active" : ""}"><span>${c.name}</span><span class="kbd" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.12);color:#CBD5E1;">${c.key}</span></div>`).join("")
+        : `<div class="cmd-item" style="color:#71717A;">No matching commands</div>`;
+    }
+    function toggleCmd(open) {
+      cmdOverlay.classList.toggle("open", open);
+      if (open) { cmdInput.value = ""; renderCmd(); setTimeout(() => cmdInput.focus(), 20); }
+    }
+    document.getElementById("openCmd").addEventListener("click", () => toggleCmd(true));
+    cmdInput.addEventListener("input", () => renderCmd(cmdInput.value));
+    cmdOverlay.addEventListener("click", e => { if (e.target === cmdOverlay) toggleCmd(false); });
+    window.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); toggleCmd(!cmdOverlay.classList.contains("open")); }
+      if (e.key === "Escape") { toggleCmd(false); closeDrawer(); }
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

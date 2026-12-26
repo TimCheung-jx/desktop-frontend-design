@@ -114,6 +114,10 @@ description: 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技�
    - 2026 趋势、无侧栏门户、暗色三栏资源工作台、空间玻璃悬浮壳、Swiss 网格、Behance 专业终端与工业 SaaS 案例 → [references/multi-site-benchmark-notes.md](references/multi-site-benchmark-notes.md)
    - 复杂数据表、直方图筛选器、刻度仪表、事件锚点曲线、AI Copilot 空间标注、分屏实时预览与完整字体配色速查 → [references/behance-deep-dive-notes.md](references/behance-deep-dive-notes.md)
    - Linear/Geist Neo-Dark Token、AI 节点画布（n8n/Dify/LangGraph/fal）、批量操作条、RBAC/计费/Danger Zone、`⌘K` 命令面板与空状态 → [references/production-saas-patterns.md](references/production-saas-patterns.md)
+   - 直接复制可用的单文件 Starter 模板：
+     - 浅色 Bento + 表格 + 批量操作条 + 抽屉 + `⌘K`：[templates/saas-bento-starter.html](templates/saas-bento-starter.html)
+     - Neo-Dark AI 工作流节点画布 + 推理台：[templates/dark-ai-workspace-starter.html](templates/dark-ai-workspace-starter.html)
+     - React + Tailwind 企业设置 / RBAC / 配额 / Danger Zone：[templates/settings-rbac-starter.jsx](templates/settings-rbac-starter.jsx)
 4. **实现并实机截图复查**：在 `1440×900`（以及必要时 `1440×1024`）桌面标准视口下渲染截图，逐项核对「反模式黑名单」与以下视觉门禁：
    - 首屏是否一眼看清核心对象、当前状态与下一步主操作？
    - 是否有任何文字截断、标框错位、悬浮条遮挡角标或意外横向滚动条？
