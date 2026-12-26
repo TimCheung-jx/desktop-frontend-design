@@ -1,0 +1,2 @@
+# Exclude example starter templates from GitHub Linguist language statistics
+templates/* linguist-vendored=true
