@@ -2,13 +2,14 @@
 
 现代电脑端 Web 应用与 SaaS 工作台前端设计专家技能（Agent Skill）。
 
-提炼自对 Pinterest 精选桌面端 SaaS / AI / 法务审阅工作台（**Kenzai Legal Vault**、**OrchestrateIQ**、**Control AI**、**Donezo**、**Zynovate**、**AI Agent Dashboard**）的视觉与结构拆解，帮助 AI Agent 彻底告别“传统 OA 后台感”与“同骨架换皮”，稳定输出一线现代桌面端前端界面。
+提炼自对 **Pinterest**（`ElaineQAQ/pc端界面` 及 **Kenzai Legal Vault**、**OrchestrateIQ**、**Control AI**、**Donezo**、**Zynovate** 等）、**Awwwards SOTD**（*Loopsii*、*Autopilot*、*Baseline Studio*、*Oui Will* 等）、**Behance UI/UX**（*TAO.bot*、*WindFarm*、*Matrice 4T* 等完整案例）及 **Envato**（`app.envato.com` 暗色三栏工作台与商业级 SaaS/AI Dashboard UI Kit）的视觉与结构拆解，帮助 AI Agent 彻底告别“传统 OA 后台感”、“死黑霓虹暗色感”与“同骨架换皮”，稳定输出一线现代桌面端前端界面。
 
 ## 包含内容
 
-- `SKILL.md`：核心设计五原则（表面层级、三类差异化布局骨架、防文字墙渐进展开、90/10 柔和语义色彩、微组件）、反模式黑名单与交付视觉门禁。
-- `references/tokens-and-patterns.md`：可直接复用的 CSS 变量、柔和语义胶囊、悬浮磨砂控制条与三类 1440×900 布局骨架代码。
-- `references/pinterest-benchmark-notes.md`：6 个 Pinterest 标杆桌面端产品的机制拆解笔记。
+- `SKILL.md`：核心设计六原则（阶梯式浅/暗表面层级、六类差异化布局骨架、防文字墙渐进展开、90/10 柔和语义色彩、微元数据与微组件、商业级 SaaS 架构与克制动效）、反模式黑名单与交付视觉门禁。
+- `references/tokens-and-patterns.md`：可直接复用的浅/暗色 CSS 变量（含曜石灰与曜石青终端）、微元数据标签、双色阶引导文案、快捷键芯片、传感器阈值条、吸顶胶囊筛选条、底部悬浮 Dock、主色占位容器与 A–F 六类 1440×900 布局骨架代码。
+- `references/pinterest-benchmark-notes.md`：6 个经典 Pinterest 标杆桌面端产品的机制拆解笔记。
+- `references/multi-site-benchmark-notes.md`：Awwwards、Pinterest 看板（`ElaineQAQ/pc端界面`）、Envato 实机工作台/UI Kit 与 Behance UI/UX 案例的增量调研笔记。
 
 ## 安装方式
 
